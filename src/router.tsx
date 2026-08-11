@@ -1,5 +1,6 @@
+import { RootLayout } from '@/components/layout/root-layout'
+import { Simulation } from '@/pages/simulation'
 import { createBrowserRouter } from 'react-router-dom'
-import { RootLayout } from './components/layout/root-layout'
 
 export const router = createBrowserRouter([
   {
@@ -7,7 +8,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <h1>Formulário</h1>,
+        element: <Simulation />,
       },
       {
         path: '/result',
