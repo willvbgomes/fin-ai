@@ -9,7 +9,7 @@ import {
 
 import type { QuestionCardProps } from '@/components/question-card'
 
-export const simulationFormSteps: QuestionCardProps[] = [
+export const simulationFormSteps = [
   {
     id: 'income',
     icon: PiggyBank,
@@ -84,4 +84,9 @@ export const simulationFormSteps: QuestionCardProps[] = [
       icon: '✨',
     },
   },
-]
+] satisfies QuestionCardProps[]
+
+export type SimulationFormData = Record<
+  (typeof simulationFormSteps)[number]['id'],
+  string
+>
