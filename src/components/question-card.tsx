@@ -17,7 +17,7 @@ export interface QuestionCardProps {
 }
 
 interface ButtonProps {
-  onNext: () => void
+  onNext: (value: string) => void
   onBack: () => void
   isFirstStep?: boolean
 }
@@ -41,7 +41,7 @@ export const QuestionCard = ({
       return
     }
 
-    onNext()
+    onNext(inputValue)
   }
 
   return (
