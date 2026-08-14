@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import type { SimulationFormData } from './data/simulation'
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 
@@ -21,3 +22,11 @@ export const formatCurrency = (value: string) => {
     maximumFractionDigits: 2,
   })
 }
+
+export const parseCurrency = (value: string) =>
+  parseFloat(value.replace(/\./g, '').replace(',', '.').replace('R$ ', ''))
+
+export const calcMonthlySavings = (data: SimulationFormData) =>
+  parseCurrency(data.income) -
+  parseCurrency(data.expenses) -
+  parseCurrency(data.debts)
