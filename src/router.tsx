@@ -1,4 +1,5 @@
 import { RootLayout } from '@/components/layout/root-layout'
+import { Result } from '@/pages/result'
 import { Simulation } from '@/pages/simulation'
 import { createBrowserRouter } from 'react-router-dom'
 
@@ -11,8 +12,8 @@ export const router = createBrowserRouter([
         element: <Simulation />,
       },
       {
-        path: '/result',
-        element: <h1>Resultado</h1>,
+        path: '/result/:id',
+        element: <Result />,
       },
       {
         path: '/history',

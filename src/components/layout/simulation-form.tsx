@@ -22,8 +22,8 @@ export const SimulationForm = () => {
     setFormData(updatedFormData)
 
     if (currentStepIndex + 1 > totalSteps - 1) {
-      saveFormData(updatedFormData)
-      navigate('/result')
+      const id = saveFormData(updatedFormData)
+      navigate(`/result/${id}`)
 
       return
     }
