@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 
 import type { QuestionCardProps } from '@/components/question-card'
+import type { InsightData } from '@/services/ai-service'
 
 export const simulationFormSteps = [
   {
@@ -93,4 +94,5 @@ export type SimulationFormData = Record<
 
 export type SimulationRecord = SimulationFormData & {
   id: string
+  insight?: InsightData
 }
