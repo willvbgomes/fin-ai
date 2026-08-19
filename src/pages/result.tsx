@@ -1,3 +1,4 @@
+import { InsightCard } from '@/components/insight-card'
 import { ResultHero } from '@/components/layout/result-hero'
 import { ResultCard } from '@/components/result-card'
 import { useSimulationStorage } from '@/hooks/use-simulation-storage'
@@ -54,9 +55,7 @@ export const Result = () => {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="bg-card order-2 rounded-2xl p-6 shadow-[0.25rem_0.25rem_1rem_rgba(0,0,0,0.2)] lg:order-1 lg:col-span-2">
-          Painel de Insights
-        </div>
+        <InsightCard simulationId={data.id} />
 
         <div className="order-1 flex flex-col gap-6 lg:order-2">
           <ResultCard
