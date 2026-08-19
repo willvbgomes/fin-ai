@@ -11,6 +11,8 @@
     --muted-foreground: #64748b;
     --secondary-button: #f1f5f9;
     --input: #ffffff;
+    --skeleton-base-color: #cbd5e1;
+    --skeleton-highlight-color: #f8fafc;
   }
 
   [data-theme='dark'] {
@@ -24,6 +26,8 @@
     --muted-foreground: #94a3b8;
     --secondary-button: #ffffff0d;
     --input: #141b2d;
+    --skeleton-base-color: #1e293b;
+    --skeleton-highlight-color: #475569;
   }
 }
 
@@ -39,4 +43,6 @@
   --color-secondary-button: var(--secondary-button);
   --color-input: var(--input);
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-skeleton-base: var(--skeleton-base-color);
+  --color-skeleton-highlight: var(--skeleton-highlight-color);
 }
