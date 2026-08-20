@@ -1,9 +1,9 @@
-interface ResultHeroProps {
+interface PageHeroProps {
   title: string
   subtitle: string
 }
 
-export const ResultHero = ({ title, subtitle }: ResultHeroProps) => (
+export const PageHero = ({ title, subtitle }: PageHeroProps) => (
   <>
     <h1 className="text-foreground mb-1 text-2xl font-semibold sm:text-3xl">
       {title}

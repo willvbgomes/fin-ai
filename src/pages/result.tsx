@@ -1,8 +1,8 @@
 import { InsightCard } from '@/components/insight-card'
-import { ResultHero } from '@/components/layout/result-hero'
+import { PageHero } from '@/components/layout/page-hero'
 import { ResultCard } from '@/components/result-card'
 import { useSimulationStorage } from '@/hooks/use-simulation-storage'
-import { calcMonthlySavings } from '@/utils'
+import { calcMonthlySavingsNeeded } from '@/utils'
 import {
   CalendarClock,
   CreditCardIcon,
@@ -21,11 +21,11 @@ export const Result = () => {
   if (!data) {
     return <p>Simulação não encontrada!</p>
   }
-  const monthlySavings = calcMonthlySavings(data)
+  const monthlySavingsNeeded = calcMonthlySavingsNeeded(data)
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <ResultHero
+      <PageHero
         title="Resultado da sua simulação"
         subtitle="Com base no seu perfil financeiro e objetivos."
       />
@@ -49,7 +49,7 @@ export const Result = () => {
           variant="primary"
           icon={PiggyBank}
           label="Economia Mensal"
-          value={`R$ ${monthlySavings.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          value={`R$ ${monthlySavingsNeeded.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
           subtitle="Economia mensal necessária"
         />
       </div>
