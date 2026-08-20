@@ -1,5 +1,7 @@
 @import 'tailwindcss';
+
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @import 'react-loading-skeleton/dist/skeleton.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/600.css';
@@ -18,5 +20,9 @@
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
+  }
+
+  .react-loading-skeleton {
+    --pseudo-element-display: block !important;
   }
 }
