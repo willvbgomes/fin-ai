@@ -1,5 +1,5 @@
 import type { SimulationRecord } from '@/data/simulation'
-import { calcMonthlySavings, parseCurrency } from '@/utils'
+import { calcMonthlySavings, calcMonthlySavingsNeeded } from '@/utils'
 
 const RESPONSE_SCHEMA = `{
   "feasibility": {
@@ -28,8 +28,7 @@ export const buildAIPrompt = (simulation: SimulationRecord) => {
     simulation
 
   const monthlySavings = calcMonthlySavings(simulation)
-  const monthlySavingsNeeded =
-    parseCurrency(goalAmount) / parseInt(goalDeadline)
+  const monthlySavingsNeeded = calcMonthlySavingsNeeded(simulation)
 
   return `Você é um educador financeiro especializado em finanças pessoais. Analise os dados abaixo e gere um diagnóstico financeiro personalizado com linguagem clara, didática e encorajadora, voltado para pessoas sem conhecimento financeiro. O diagnóstico será exibido diretamente ao usuário no app, fale sempre em segunda pessoa ("você tem...", "sua meta...").
 

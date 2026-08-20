@@ -30,3 +30,6 @@ export const calcMonthlySavings = (data: SimulationFormData) =>
   parseCurrency(data.income) -
   parseCurrency(data.expenses) -
   parseCurrency(data.debts)
+
+export const calcMonthlySavingsNeeded = (data: SimulationFormData) =>
+  parseCurrency(data.goalAmount) / parseInt(data.goalDeadline)
