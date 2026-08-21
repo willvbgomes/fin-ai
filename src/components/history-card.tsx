@@ -1,6 +1,7 @@
 import type { SimulationRecord } from '@/data/simulation'
 import { calcMonthlySavingsNeeded } from '@/utils'
 import { Goal, SquareArrowOutUpRight, Trash2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { Button } from './button'
 import { Separator } from './separator'
 
@@ -24,6 +25,9 @@ const Details = ({ title, value }: DetailsProps) => (
 
 export const HistoryCard = ({ data }: HistoryCardProps) => {
   const monthlySavingsNeeded = calcMonthlySavingsNeeded(data)
+  const navigate = useNavigate()
+
+  const handleDetails = (id: string) => navigate(`/result/${id}`)
 
   return (
     <div className="bg-card flex flex-col items-start justify-between gap-6 rounded-2xl p-6 shadow-[0.25rem_0.25rem_1rem_rgba(0,0,0,0.2)] lg:flex-row lg:items-center">
@@ -66,6 +70,7 @@ export const HistoryCard = ({ data }: HistoryCardProps) => {
           variant="secondary"
           icon={SquareArrowOutUpRight}
           className="hidden text-xs lg:flex"
+          onClick={() => handleDetails(data.id)}
         >
           Ver Detalhes
         </Button>
@@ -74,6 +79,7 @@ export const HistoryCard = ({ data }: HistoryCardProps) => {
           variant="ghost"
           icon={SquareArrowOutUpRight}
           className="text-sm lg:hidden"
+          onClick={() => handleDetails(data.id)}
         >
           Ver Detalhes
         </Button>
