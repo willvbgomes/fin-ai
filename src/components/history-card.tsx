@@ -12,6 +12,7 @@ interface DetailsProps {
 
 interface HistoryCardProps {
   data: SimulationRecord
+  onDelete: (id: string) => void
 }
 
 const Details = ({ title, value }: DetailsProps) => (
@@ -23,7 +24,7 @@ const Details = ({ title, value }: DetailsProps) => (
   </div>
 )
 
-export const HistoryCard = ({ data }: HistoryCardProps) => {
+export const HistoryCard = ({ data, onDelete }: HistoryCardProps) => {
   const monthlySavingsNeeded = calcMonthlySavingsNeeded(data)
   const navigate = useNavigate()
 
@@ -62,7 +63,12 @@ export const HistoryCard = ({ data }: HistoryCardProps) => {
       <Separator orientation="vertical" className="hidden lg:block" />
 
       <div className="-mt-6 grid grid-cols-[1fr_auto_1fr] self-center lg:mt-0 lg:-ml-8 lg:grid-cols-[auto_1fr]">
-        <Button variant="ghost" icon={Trash2} className="mx-3 text-red-500" />
+        <Button
+          variant="ghost"
+          icon={Trash2}
+          className="mx-3 text-red-500"
+          onClick={() => onDelete(data.id)}
+        />
 
         <Separator orientation="vertical" className="lg:hidden" />
 
